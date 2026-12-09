@@ -1,0 +1,27 @@
+# Test stack: Rundeck image under test backed by a local PostgreSQL database
+name: rundeck-test
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rundeck
+      POSTGRES_USER: rundeck
+      POSTGRES_PASSWORD: rundeck
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rundeck -d rundeck"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rundeck:
+    image: ${RUNDECK_IMAGE:-rundeck-test:local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      RUNDECK_GRAILS_URL: "http://localhost:4440"
+      RUNDECK_DATABASE_DRIVER: org.postgresql.Driver
+      RUNDECK_DATABASE_URL: "jdbc:postgresql://postgres/rundeck?autoReconnect=true"
+      RUNDECK_DATABASE_USERNAME: rundeck
+      RUNDECK_DATABASE_PASSWORD: rundeck
