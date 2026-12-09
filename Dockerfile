@@ -1,4 +1,4 @@
-FROM rundeck/rundeck:6.3.0
+FROM rundeck/rundeck:6.4.0
 LABEL maintainer="Salvoxia <salvoxia@blindfish.info>"
 
 # Prevent Timezone prompt when installing python
