@@ -106,3 +106,9 @@ __Build Multi-Arch (buildx)__
  docker buildx create --name multi-platform-builder --platform linux/arm/v7,linux/arm64/v8,linux/amd64
  docker buildx build --builder multi-platform-builder -t salvoxia/rundeck:latest .
 ```
+__Test__
+Starts the image together with a PostgreSQL database, waits for Rundeck to become healthy and verifies Python and Ansible are available.
+```bash
+docker build -t rundeck-test:local .
+RUNDECK_IMAGE=rundeck-test:local tests/run-tests.sh
+```
