@@ -3,7 +3,7 @@ LABEL maintainer="Salvoxia <salvoxia@blindfish.info>"
 
 # Prevent Timezone prompt when installing python
 ARG DEBIAN_FRONTEND=noninteractive \
-    PYVER=3.13
+    PYVER=3.14
 RUN <<EOT
   set -uex
   sudo apt -y update
